@@ -28,7 +28,7 @@ async fn main {
   while i < args.length() {
     if !valid.contains(args[i]) || i + 1 >= args.length() {
       eprintln("invalid option \{args[i]}\n\{usage}")
-      @sys.exit(2)
+      @env.exit(2)
       return
     }
     i += 2
@@ -43,7 +43,7 @@ async fn main {
   let format = option(args, "--format", "text")
   if format != "text" && format != "json" {
     eprintln("--format must be text or json")
-    @sys.exit(2)
+    @env.exit(2)
     return
   }
   try {
@@ -65,7 +65,7 @@ async fn main {
         let problems = @host.check(out, config.base_path)
         println(@host.diagnostics(problems, format))
         if !problems.is_empty() {
-          @sys.exit(1)
+          @env.exit(1)
         }
       }
       "serve" => {
@@ -77,17 +77,17 @@ async fn main {
         @host.assemble(option(args, "--manifest", "site/versions.json"), out)
       _ => {
         eprintln(usage)
-        @sys.exit(2)
+        @env.exit(2)
       }
     }
   } catch {
     @model.Invalid(problems) => {
       eprintln(@host.diagnostics(problems, format))
-      @sys.exit(1)
+      @env.exit(1)
     }
     error => {
       eprintln("\{command}: \{config_path}: \{error}")
-      @sys.exit(1)
+      @env.exit(1)
     }
   }
 }

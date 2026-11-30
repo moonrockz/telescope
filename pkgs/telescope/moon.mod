@@ -3,12 +3,11 @@ name = "moonrockz/telescope"
 version = "0.6.0"
 
 import {
-  "moonbitlang/async@0.22.5",
-  "moonbit-community/toml@0.5.0",
-  "moonbitlang/x@0.5.5",
-  "moonbit-community/rabbita@0.16.5",
-  "moonbit-community/cmark@0.4.12",
-  "moonrockz/expect@0.6.1",
+  "moonbitlang/async@0.22.11",
+  "moonbit-community/toml@0.5.2",
+  "moonbit-community/rabbita@0.17.2",
+  "moonbit-community/cmark@0.4.17",
+  "moonrockz/expect@0.8.0",
 }
 
 description = "Reusable project documentation sites with Rabbita"

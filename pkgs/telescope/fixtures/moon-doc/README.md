@@ -17,3 +17,8 @@ Checked with the pinned toolchain `moonc v0.10.20+65efd5b93`, Moon CLI
 because the `#derive(...)` attribute moved the source lines. `module-index.json`
 has the same format as the fresh output. The fresh index also lists the packages
 that were added to the module after the fixture was recorded.
+
+Checked again with `moonc v1.0.0-rc1+3c0520448`, Moon CLI `0.1.20261126`: both
+files have the same format as the fresh output. The only change is that derived
+trait implementations now have the docstring `automatically derived` instead of
+an empty docstring. The fixture is not recorded again.

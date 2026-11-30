@@ -1,9 +1,8 @@
 ----
 import {
-  "moonbitlang/async@0.22.7",
-  "moonbitlang/async@0.22.7/fs",
+  "moonbitlang/async@0.22.11",
+  "moonbitlang/async@0.22.11/fs",
   "moonbitlang/core/env",
-  "moonbitlang/x@0.5.5/sys",
 }
 ----
 
@@ -14,13 +13,13 @@ async fn main {
     eprintln(
       "Release candidate is 0.6.0; update module, CLI and packaging versions together before another release",
     )
-    @sys.exit(1)
+    @env.exit(1)
     return
   }
   for path in ["pkgs/telescope/moon.mod", "apps/telescope/moon.mod"] {
     guard @fs.read_file(path).text().contains("version = \"\{version}\"") else {
       eprintln("Version mismatch in \{path}")
-      @sys.exit(1)
+      @env.exit(1)
       return
     }
   }

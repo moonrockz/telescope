@@ -1,10 +1,10 @@
 ----
 import {
-  "moonbitlang/async@0.22.7",
-  "moonbitlang/async@0.22.7/fs",
-  "moonbitlang/async@0.22.7/process",
-  "moonbitlang/async@0.22.7/stdio",
-  "moonbitlang/x@0.5.5/sys",
+  "moonbitlang/async@0.22.11",
+  "moonbitlang/async@0.22.11/fs",
+  "moonbitlang/async@0.22.11/process",
+  "moonbitlang/async@0.22.11/stdio",
+  "moonbitlang/core/env",
 }
 ----
 
@@ -20,7 +20,7 @@ async fn main {
     stderr=@stdio.stderr,
   )
   if engine != 0 {
-    @sys.exit(1)
+    @env.exit(1)
   }
   let args = ["fmt"]
   for file in @fs.readdir("scripts", sort=true) {
@@ -35,6 +35,6 @@ async fn main {
     stderr=@stdio.stderr,
   )
   if code != 0 {
-    @sys.exit(if code > 0 { code } else { 1 })
+    @env.exit(if code > 0 { code } else { 1 })
   }
 }

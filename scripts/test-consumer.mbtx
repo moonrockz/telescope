@@ -1,12 +1,11 @@
 ----
 import {
-  "moonbitlang/async@0.22.7",
-  "moonbitlang/async@0.22.7/fs",
-  "moonbitlang/async@0.22.7/process",
-  "moonbitlang/async@0.22.7/stdio",
+  "moonbitlang/async@0.22.11",
+  "moonbitlang/async@0.22.11/fs",
+  "moonbitlang/async@0.22.11/process",
+  "moonbitlang/async@0.22.11/stdio",
   "moonbitlang/core/env",
   "moonbitlang/core/json",
-  "moonbitlang/x@0.5.5/sys",
 }
 ----
 
@@ -26,7 +25,7 @@ async fn run(
     stderr=@stdio.stderr,
   )
   if code != 0 {
-    @sys.exit(1)
+    @env.exit(1)
   }
 }
 
@@ -42,7 +41,7 @@ async fn main {
     }
     guard i + 1 < args.length() else {
       eprintln("--published requires an actual version")
-      @sys.exit(2)
+      @env.exit(2)
       return
     }
     version = args[i + 1]
@@ -52,7 +51,7 @@ async fn main {
     .split(".")
     .all(part => part != "" && part.iter().all(c => c >= '0' && c <= '9')) else {
     eprintln("Expected exact semantic version")
-    @sys.exit(2)
+    @env.exit(2)
     return
   }
   if !published && !args.contains("--prepared") {
@@ -79,7 +78,7 @@ async fn main {
       "-a", "256", archive,
     ])
     guard code == 0 else {
-      @sys.exit(1)
+      @env.exit(1)
       return
     }
     let checksum = sha.text().split(" ").next().unwrap().to_owned()
@@ -103,7 +102,7 @@ async fn main {
       ["-p", archive, "moon.mod"],
     )
     guard manifest_status == 0 else {
-      @sys.exit(1)
+      @env.exit(1)
       return
     }
     let deps : Map[String, Json] = Map([])
@@ -135,7 +134,7 @@ async fn main {
   }
   let (code, platform_output, _) = @process.collect_output("uname", ["-sm"])
   guard code == 0 else {
-    @sys.exit(1)
+    @env.exit(1)
     return
   }
   let platform = match platform_output.text().trim().to_owned() {
@@ -143,7 +142,7 @@ async fn main {
     "Linux x86_64" => "linux-x64"
     other => {
       eprintln("Unsupported qualification platform \{other}")
-      @sys.exit(1)
+      @env.exit(1)
       return
     }
   }
@@ -174,14 +173,14 @@ async fn main {
   ])
   guard status == 0 && installed_version.text().trim() == version else {
     eprintln("CLI version mismatch")
-    @sys.exit(1)
+    @env.exit(1)
     return
   }
   let consumer = temp + "/consumer"
   run("cp", ["-R", "tests/consumer/fixture", consumer])
   @fs.write_file(
     consumer + "/moon.mod",
-    "name = \"qualification/observatory\"\nversion = \"1.0.0\"\nimport { \"moonrockz/telescope@\{version}\", \"moonbitlang/async@0.22.7\" }\n",
+    "name = \"qualification/observatory\"\nversion = \"1.0.0\"\nimport { \"moonrockz/telescope@\{version}\", \"moonbitlang/async@0.22.11\" }\n",
   )
   @fs.write_file(
     consumer + "/moon.pkg",
@@ -263,7 +262,7 @@ async fn main {
   guard !@fs.exists(consumer + "/moon.work") &&
     @fs.exists(consumer + "/.mooncakes/moonrockz/telescope/moon.mod") else {
     eprintln("Consumer did not resolve registry package")
-    @sys.exit(1)
+    @env.exit(1)
     return
   }
   for base in ["/", "/example/"] {
@@ -310,7 +309,7 @@ async fn main {
       @fs.read_file(consumer + "/gallery-out/gallery/artifacts/signal.txt").binary() ==
       @fs.read_file(consumer + "/examples/signal.txt").binary() else {
       eprintln("Installed CLI gallery source, download path or bytes differ")
-      @sys.exit(1)
+      @env.exit(1)
       return
     }
     let before = snapshot(consumer + "/out")
@@ -321,13 +320,13 @@ async fn main {
     )
     guard snapshot(consumer + "/out") == before else {
       eprintln("Repeated build changed output paths or bytes")
-      @sys.exit(1)
+      @env.exit(1)
       return
     }
     guard !@fs.exists(consumer + "/out/docs/templates") &&
       !@fs.exists(consumer + "/out/docs/superpowers") else {
       eprintln("Development artifacts entered public output")
-      @sys.exit(1)
+      @env.exit(1)
       return
     }
     let source = @fs.read_file(consumer + "/docs/guide.md").text()
@@ -343,7 +342,7 @@ async fn main {
     )
     guard failed != 0 && snapshot(consumer + "/out") == before else {
       eprintln("Failed build replaced successful output")
-      @sys.exit(1)
+      @env.exit(1)
       return
     }
     @fs.write_file(
@@ -391,7 +390,7 @@ async fn main {
     "/_build/site-api/modules/sample/doc/independent/sample/module_index.json",
   ) else {
     eprintln("Configured moon doc did not generate metadata")
-    @sys.exit(1)
+    @env.exit(1)
     return
   }
   preview(cli, consumer)
@@ -446,7 +445,7 @@ async test "published consumer resolves a real dependency from a fresh public in
   @fs.mkdir(project)
   @fs.write_file(
     project + "/moon.mod",
-    "name = \"qualification/public-index\"\nversion = \"1.0.0\"\nimport { \"moonrockz/expect@0.6.1\" }\npreferred_target = \"native\"\n",
+    "name = \"qualification/public-index\"\nversion = \"1.0.0\"\nimport { \"moonrockz/expect@0.8.0\" }\npreferred_target = \"native\"\n",
   )
   @fs.write_file(project + "/moon.pkg", "")
   @fs.write_file(project + "/main.mbt", "pub fn value() -> Int { 1 }\n")
@@ -510,7 +509,7 @@ async fn preview(cli : String, consumer : String) -> Unit {
     }
     guard ready else {
       eprintln("Preview did not become ready")
-      @sys.exit(1)
+      @env.exit(1)
       return
     }
     run("curl", [
@@ -539,7 +538,7 @@ async fn preview(cli : String, consumer : String) -> Unit {
     ])
     guard missing == 0 && code.text() == "404" else {
       eprintln("HEAD missing-page probe did not return a valid 404")
-      @sys.exit(1)
+      @env.exit(1)
       return
     }
     child.cancel()
@@ -553,7 +552,7 @@ async fn preview(cli : String, consumer : String) -> Unit {
   ])
   guard closed != 0 else {
     eprintln("Preview listener remained open after cancellation")
-    @sys.exit(1)
+    @env.exit(1)
     return
   }
 }

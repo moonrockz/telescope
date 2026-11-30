@@ -34,8 +34,8 @@ require owner approval and GitHub Actions. The release includes optional
 | `islands` | Search, theme, navigation, ToC, copy buttons and version selection | JS |
 
 The module contains no diagram engine imports. Native CommonMark is pinned to
-`moonbit-community/cmark@0.4.12`; rendering uses
-`moonbit-community/rabbita@0.16.5`. All external module versions are pinned in
+`moonbit-community/cmark@0.4.17`; rendering uses
+`moonbit-community/rabbita@0.17.2`. All external module versions are pinned in
 `moon.mod`. Source provenance and Apache notices are in `NOTICE` and `LICENSE`.
 
 ## Configuration

@@ -8,7 +8,7 @@ preferred_target = "native"
 
 import {
   "moonrockz/telescope@0.6.0",
-  "moonbitlang/async@0.22.7",
+  "moonbitlang/async@0.22.11",
   "bobzhang/beautiful_mermaid@0.2.0",
   "moonrockz/diagrams-mermaid@0.2.0",
   "moonrockz/diagrams@0.2.0",

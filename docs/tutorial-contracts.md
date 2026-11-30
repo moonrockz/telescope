@@ -2,7 +2,7 @@
 
 Tutorials are optional. Site JSON selects the authored manifest with
 `"tutorials": "site/tutorials.toml"`. The manifest is TOML, parsed with
-`moonbit-community/toml@0.5.0` under Telescope's pinned MoonBit compiler.
+`moonbit-community/toml@0.5.2` under Telescope's pinned MoonBit compiler.
 The parser is Apache-2.0; its implementation is a package dependency.
 Site configuration, worker envelopes, expectations and generated reports remain JSON.
 
