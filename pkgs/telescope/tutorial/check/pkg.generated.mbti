@@ -40,7 +40,7 @@ pub(all) struct CaseReport {
   reference : ReferenceEvidence?
 }
 pub fn CaseReport::equal(Self, Self) -> Bool
-pub fn CaseReport::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn CaseReport::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 pub fn CaseReport::not_equal(Self, Self) -> Bool
 pub fn CaseReport::to_json(Self) -> @json.Json
 pub fn CaseReport::to_repr(Self) -> @debug.Repr
@@ -56,7 +56,7 @@ pub(all) struct Expectation {
   steps : StepExpectation?
 }
 pub fn Expectation::equal(Self, Self) -> Bool
-pub fn Expectation::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn Expectation::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 pub fn Expectation::not_equal(Self, Self) -> Bool
 pub fn Expectation::parse(String, String) -> Self raise @moonrockz/telescope/model.Invalid
 pub fn Expectation::to_json(Self) -> @json.Json
@@ -72,7 +72,7 @@ pub(all) struct Include {
   line : Int32
 }
 pub fn Include::equal(Self, Self) -> Bool
-pub fn Include::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn Include::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 pub fn Include::not_equal(Self, Self) -> Bool
 pub fn Include::to_json(Self) -> @json.Json
 pub fn Include::to_repr(Self) -> @debug.Repr
@@ -83,7 +83,7 @@ pub(all) struct IncludedBlock {
   text : String
 }
 pub fn IncludedBlock::equal(Self, Self) -> Bool
-pub fn IncludedBlock::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn IncludedBlock::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 pub fn IncludedBlock::not_equal(Self, Self) -> Bool
 pub fn IncludedBlock::to_json(Self) -> @json.Json
 pub fn IncludedBlock::to_repr(Self) -> @debug.Repr
@@ -100,7 +100,7 @@ pub(all) struct IncludedRegion {
   verified : Bool
 }
 pub fn IncludedRegion::equal(Self, Self) -> Bool
-pub fn IncludedRegion::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn IncludedRegion::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 pub fn IncludedRegion::not_equal(Self, Self) -> Bool
 pub fn IncludedRegion::to_json(Self) -> @json.Json
 pub fn IncludedRegion::to_repr(Self) -> @debug.Repr
@@ -113,7 +113,7 @@ pub(all) struct OutputExpectation {
   contains : Array[String]
 }
 pub fn OutputExpectation::equal(Self, Self) -> Bool
-pub fn OutputExpectation::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn OutputExpectation::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 pub fn OutputExpectation::not_equal(Self, Self) -> Bool
 pub fn OutputExpectation::to_json(Self) -> @json.Json
 pub fn OutputExpectation::to_repr(Self) -> @debug.Repr
@@ -124,7 +124,7 @@ pub(all) struct ReferenceDifference {
   tracking : String
 }
 pub fn ReferenceDifference::equal(Self, Self) -> Bool
-pub fn ReferenceDifference::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn ReferenceDifference::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 pub fn ReferenceDifference::not_equal(Self, Self) -> Bool
 pub fn ReferenceDifference::to_json(Self) -> @json.Json
 pub fn ReferenceDifference::to_repr(Self) -> @debug.Repr
@@ -138,7 +138,7 @@ pub(all) struct ReferenceEvidence {
   required : Bool
 }
 pub fn ReferenceEvidence::equal(Self, Self) -> Bool
-pub fn ReferenceEvidence::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn ReferenceEvidence::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 pub fn ReferenceEvidence::not_equal(Self, Self) -> Bool
 pub fn ReferenceEvidence::to_json(Self) -> @json.Json
 pub fn ReferenceEvidence::to_repr(Self) -> @debug.Repr
@@ -159,7 +159,7 @@ pub(all) struct SourceEvidence {
   required : Bool
 }
 pub fn SourceEvidence::equal(Self, Self) -> Bool
-pub fn SourceEvidence::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn SourceEvidence::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 pub fn SourceEvidence::not_equal(Self, Self) -> Bool
 pub fn SourceEvidence::to_json(Self) -> @json.Json
 pub fn SourceEvidence::to_repr(Self) -> @debug.Repr
@@ -178,7 +178,7 @@ pub(all) struct SourcePolicy {
   evidence_by_input : Map[String, SourceEvidence]
 }
 pub fn SourcePolicy::equal(Self, Self) -> Bool
-pub fn SourcePolicy::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn SourcePolicy::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 pub fn SourcePolicy::not_equal(Self, Self) -> Bool
 pub fn SourcePolicy::to_json(Self) -> @json.Json
 pub fn SourcePolicy::to_repr(Self) -> @debug.Repr
@@ -192,7 +192,7 @@ pub(all) struct StepExpectation {
   diagnostic_keys : Array[String]
 }
 pub fn StepExpectation::equal(Self, Self) -> Bool
-pub fn StepExpectation::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn StepExpectation::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 pub fn StepExpectation::not_equal(Self, Self) -> Bool
 pub fn StepExpectation::to_json(Self) -> @json.Json
 pub fn StepExpectation::to_repr(Self) -> @debug.Repr

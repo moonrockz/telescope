@@ -1,9 +1,9 @@
 ----
 import {
-  "moonbitlang/async@0.22.7",
-  "moonbitlang/async@0.22.7/process",
-  "moonbitlang/async@0.22.7/stdio",
-  "moonbitlang/x@0.5.5/sys",
+  "moonbitlang/async@0.22.11",
+  "moonbitlang/async@0.22.11/process",
+  "moonbitlang/async@0.22.11/stdio",
+  "moonbitlang/core/env",
 }
 ----
 
@@ -16,7 +16,7 @@ async fn run(command : String, args : Array[String]) -> Unit {
     stderr=@stdio.stderr,
   )
   if code != 0 {
-    @sys.exit(1)
+    @env.exit(1)
   }
 }
 

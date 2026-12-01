@@ -1,10 +1,10 @@
 ----
 import {
-  "moonbitlang/async@0.22.7",
-  "moonbitlang/async@0.22.7/fs",
-  "moonbitlang/async@0.22.7/process",
-  "moonbitlang/async@0.22.7/stdio",
-  "moonbitlang/x@0.5.5/sys",
+  "moonbitlang/async@0.22.11",
+  "moonbitlang/async@0.22.11/fs",
+  "moonbitlang/async@0.22.11/process",
+  "moonbitlang/async@0.22.11/stdio",
+  "moonbitlang/core/env",
 }
 ----
 
@@ -17,7 +17,7 @@ async fn run(args : Array[String]) -> Unit {
     stderr=@stdio.stderr,
   )
   if code != 0 {
-    @sys.exit(1)
+    @env.exit(1)
   }
 }
 
@@ -54,7 +54,7 @@ async fn main {
     stderr=@stdio.stderr,
   )
   if editor_dependencies != 0 {
-    @sys.exit(1)
+    @env.exit(1)
   }
   let fixtures = @process.run(
     "moonx",
@@ -63,7 +63,7 @@ async fn main {
     stderr=@stdio.stderr,
   )
   if fixtures != 0 {
-    @sys.exit(1)
+    @env.exit(1)
   }
   let browser_unit = @process.run(
     "node",
@@ -75,7 +75,7 @@ async fn main {
     stderr=@stdio.stderr,
   )
   if browser_unit != 0 {
-    @sys.exit(1)
+    @env.exit(1)
   }
   let worker_parity = @process.run(
     "node",
@@ -87,7 +87,7 @@ async fn main {
     stderr=@stdio.stderr,
   )
   if worker_parity != 0 {
-    @sys.exit(1)
+    @env.exit(1)
   }
   for
     path in [
@@ -96,7 +96,7 @@ async fn main {
     ] {
     if @fs.read_file(path).text().contains("telescope/tutorial") {
       eprintln("General editor imports tutorial: " + path)
-      @sys.exit(1)
+      @env.exit(1)
     }
   }
   // A domain engine may never enter either distribution.
@@ -105,7 +105,7 @@ async fn main {
     for forbidden in ["diagrams-", "morphir-", "smithy-", "beautiful_mermaid"] {
       guard !manifest.contains(forbidden) else {
         eprintln("Forbidden engine dependency in \{module_path}: \{forbidden}")
-        @sys.exit(1)
+        @env.exit(1)
       }
     }
   }

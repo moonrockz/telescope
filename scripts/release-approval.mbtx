@@ -1,11 +1,10 @@
 ----
 import {
-  "moonbitlang/async@0.22.7",
-  "moonbitlang/async@0.22.7/fs",
-  "moonbitlang/async@0.22.7/process",
+  "moonbitlang/async@0.22.11",
+  "moonbitlang/async@0.22.11/fs",
+  "moonbitlang/async@0.22.11/process",
   "moonbitlang/core/env",
   "moonbitlang/core/json",
-  "moonbitlang/x@0.5.5/sys",
 }
 ----
 
@@ -40,19 +39,19 @@ async fn main {
     eprintln(
       "Publication needs a manual exact-commit/version approval and release PR URL",
     )
-    @sys.exit(1)
+    @env.exit(1)
     return
   }
   let pull = url["https://github.com/\{repository}/pull/".length():].to_owned()
   guard pull != "" && pull.iter().all(c => c >= '0' && c <= '9') else {
-    @sys.exit(1)
+    @env.exit(1)
     return
   }
   let event_path = @env.get_env_var("GITHUB_EVENT_PATH").unwrap_or("")
   let event = @json.parse(@fs.read_file(event_path).text())
   guard dispatch_matches(event, sha, version, url) else {
     eprintln("Dispatch inputs do not identify this publication candidate")
-    @sys.exit(1)
+    @env.exit(1)
     return
   }
   let (code, stdout, _) = @process.collect_output("gh", [
@@ -63,7 +62,7 @@ async fn main {
     eprintln(
       "Manual release approval requires repository-owner administrative authority",
     )
-    @sys.exit(1)
+    @env.exit(1)
     return
   }
   let (status, pr, _) = @process.collect_output("gh", [
@@ -72,7 +71,7 @@ async fn main {
   ])
   guard status == 0 else {
     eprintln("Cannot verify release PR")
-    @sys.exit(1)
+    @env.exit(1)
     return
   }
   let pr = @json.parse(pr.text())
@@ -80,7 +79,7 @@ async fn main {
     eprintln(
       "Release PR must be merged to main at the exact approved source commit",
     )
-    @sys.exit(1)
+    @env.exit(1)
     return
   }
   println(

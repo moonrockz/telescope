@@ -6,8 +6,7 @@ license = "Apache-2.0"
 
 import {
   "moonrockz/telescope@0.6.0",
-  "moonbitlang/async@0.22.7",
-  "moonbitlang/x@0.5.5",
+  "moonbitlang/async@0.22.11",
 }
 
 preferred_target = "native"

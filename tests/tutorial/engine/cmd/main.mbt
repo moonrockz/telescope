@@ -26,7 +26,7 @@ async fn main {
     Ok(response) => @stdio.stdout.write(Json(response).stringify())
     Err(error) => {
       eprintln(error.code + ": " + error.message)
-      @sys.exit(1)
+      @env.exit(1)
     }
   }
 }

@@ -32,7 +32,7 @@ pub(all) struct CaseSource {
   files : Array[FileSource]
 }
 pub fn CaseSource::equal(Self, Self) -> Bool
-pub fn CaseSource::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn CaseSource::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 pub fn CaseSource::not_equal(Self, Self) -> Bool
 pub fn CaseSource::to_json(Self) -> @json.Json
 pub fn CaseSource::to_repr(Self) -> @debug.Repr
@@ -45,7 +45,7 @@ pub(all) struct Course {
   lessons : Array[Lesson]
 }
 pub fn Course::equal(Self, Self) -> Bool
-pub fn Course::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn Course::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 pub fn Course::lesson_route(Self, Lesson) -> String
 pub fn Course::neighbors(Self, String) -> (Lesson?, Lesson?)
 pub fn Course::not_equal(Self, Self) -> Bool
@@ -65,7 +65,7 @@ pub(all) struct Diagnostic {
   end_column : Int32?
 }
 pub fn Diagnostic::equal(Self, Self) -> Bool
-pub fn Diagnostic::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn Diagnostic::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 pub fn Diagnostic::not_equal(Self, Self) -> Bool
 pub fn Diagnostic::to_json(Self) -> @json.Json
 pub fn Diagnostic::to_repr(Self) -> @debug.Repr
@@ -78,7 +78,7 @@ pub(all) struct EvaluationError {
   message : String
 }
 pub fn EvaluationError::equal(Self, Self) -> Bool
-pub fn EvaluationError::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn EvaluationError::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 pub fn EvaluationError::not_equal(Self, Self) -> Bool
 pub fn EvaluationError::to_json(Self) -> @json.Json
 pub fn EvaluationError::to_repr(Self) -> @debug.Repr
@@ -98,7 +98,7 @@ pub(all) struct Execution {
   options : @json.Json
 }
 pub fn Execution::equal(Self, Self) -> Bool
-pub fn Execution::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn Execution::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 pub fn Execution::not_equal(Self, Self) -> Bool
 pub fn Execution::to_json(Self) -> @json.Json
 pub fn Execution::to_repr(Self) -> @debug.Repr
@@ -111,7 +111,7 @@ pub(all) struct File {
   group : String
 }
 pub fn File::equal(Self, Self) -> Bool
-pub fn File::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn File::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 pub fn File::not_equal(Self, Self) -> Bool
 pub fn File::to_json(Self) -> @json.Json
 pub fn File::to_repr(Self) -> @debug.Repr
@@ -125,7 +125,7 @@ pub(all) struct FileSource {
   formatter : @editor.Binding?
 }
 pub fn FileSource::equal(Self, Self) -> Bool
-pub fn FileSource::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn FileSource::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 pub fn FileSource::not_equal(Self, Self) -> Bool
 pub fn FileSource::to_json(Self) -> @json.Json
 pub fn FileSource::to_repr(Self) -> @debug.Repr
@@ -145,7 +145,7 @@ pub(all) struct Lesson {
   editor : String?
 }
 pub fn Lesson::equal(Self, Self) -> Bool
-pub fn Lesson::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn Lesson::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 pub fn Lesson::not_equal(Self, Self) -> Bool
 pub fn Lesson::to_json(Self) -> @json.Json
 pub fn Lesson::to_repr(Self) -> @debug.Repr
@@ -163,7 +163,7 @@ pub(all) struct Manifest {
   courses : Array[Course]
 }
 pub fn Manifest::equal(Self, Self) -> Bool
-pub fn Manifest::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn Manifest::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 pub fn Manifest::not_equal(Self, Self) -> Bool
 pub fn Manifest::parse(String, String) -> Self raise @moonrockz/telescope/model.Invalid
 pub fn Manifest::to_json(Self) -> @json.Json
@@ -177,7 +177,7 @@ pub(all) struct Output {
   text : String
 }
 pub fn Output::equal(Self, Self) -> Bool
-pub fn Output::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn Output::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 pub fn Output::not_equal(Self, Self) -> Bool
 pub fn Output::to_json(Self) -> @json.Json
 pub fn Output::to_repr(Self) -> @debug.Repr
@@ -193,7 +193,7 @@ pub(all) struct Provider {
   workbench : String?
 }
 pub fn Provider::equal(Self, Self) -> Bool
-pub fn Provider::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn Provider::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 pub fn Provider::not_equal(Self, Self) -> Bool
 pub fn Provider::to_json(Self) -> @json.Json
 pub fn Provider::to_repr(Self) -> @debug.Repr
@@ -206,7 +206,7 @@ pub(all) struct Reference {
   url : String
 }
 pub fn Reference::equal(Self, Self) -> Bool
-pub fn Reference::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn Reference::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 pub fn Reference::not_equal(Self, Self) -> Bool
 pub fn Reference::to_json(Self) -> @json.Json
 pub fn Reference::to_repr(Self) -> @debug.Repr
@@ -226,7 +226,7 @@ pub(all) struct Request {
   position : Int32?
 }
 pub fn Request::equal(Self, Self) -> Bool
-pub fn Request::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn Request::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 pub fn Request::not_equal(Self, Self) -> Bool
 pub fn Request::to_json(Self) -> @json.Json
 pub fn Request::to_repr(Self) -> @debug.Repr
@@ -249,7 +249,7 @@ pub(all) struct Response {
   steps : Steps?
 }
 pub fn Response::equal(Self, Self) -> Bool
-pub fn Response::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn Response::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 pub fn Response::not_equal(Self, Self) -> Bool
 pub fn Response::to_json(Self) -> @json.Json
 pub fn Response::to_repr(Self) -> @debug.Repr
@@ -264,7 +264,7 @@ pub(all) struct StepRow {
   text : String
 }
 pub fn StepRow::equal(Self, Self) -> Bool
-pub fn StepRow::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn StepRow::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 pub fn StepRow::not_equal(Self, Self) -> Bool
 pub fn StepRow::to_json(Self) -> @json.Json
 pub fn StepRow::to_repr(Self) -> @debug.Repr
@@ -278,7 +278,7 @@ pub(all) struct Steps {
   summary : String?
 }
 pub fn Steps::equal(Self, Self) -> Bool
-pub fn Steps::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn Steps::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 pub fn Steps::not_equal(Self, Self) -> Bool
 pub fn Steps::to_json(Self) -> @json.Json
 pub fn Steps::to_repr(Self) -> @debug.Repr

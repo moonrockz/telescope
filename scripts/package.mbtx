@@ -1,11 +1,10 @@
 ----
 import {
-  "moonbitlang/async@0.22.7",
-  "moonbitlang/async@0.22.7/fs",
-  "moonbitlang/async@0.22.7/process",
-  "moonbitlang/async@0.22.7/stdio",
+  "moonbitlang/async@0.22.11",
+  "moonbitlang/async@0.22.11/fs",
+  "moonbitlang/async@0.22.11/process",
+  "moonbitlang/async@0.22.11/stdio",
   "moonbitlang/core/env",
-  "moonbitlang/x@0.5.5/sys",
 }
 ----
 
@@ -22,7 +21,7 @@ async fn run(
     stdout=@stdio.stdout,
     stderr=@stdio.stderr,
   )
-  guard code == 0 else { @sys.exit(1) }
+  guard code == 0 else { @env.exit(1) }
 }
 
 ///|
@@ -30,13 +29,13 @@ async fn main {
   run("moonx", ["scripts/build.mbtx"])
   run("moon", ["package"], cwd="pkgs/telescope")
   let (code, stdout, _) = @process.collect_output("uname", ["-sm"])
-  guard code == 0 else { @sys.exit(1) }
+  guard code == 0 else { @env.exit(1) }
   let platform = match stdout.text().trim().to_owned() {
     "Darwin arm64" => "macos-arm64"
     "Linux x86_64" => "linux-x64"
     other => {
       eprintln("Unqualified native platform: \{other}")
-      @sys.exit(1)
+      @env.exit(1)
       return
     }
   }
@@ -88,7 +87,7 @@ async fn main {
     ["-a", "256", archive],
     cwd="_build/package",
   )
-  guard status == 0 else { @sys.exit(1) }
+  guard status == 0 else { @env.exit(1) }
   @fs.write_file(
     "_build/package/\{archive}.sha256",
     digest.binary(),

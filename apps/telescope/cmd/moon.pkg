@@ -1,10 +1,8 @@
 import {
-  "moonbitlang/async",
   "moonrockz/telescope/host",
   "moonrockz/telescope/model",
   "moonbitlang/core/env",
   "moonbitlang/core/string",
-  "moonbitlang/x/sys",
 }
 
 supported_targets = "native"

@@ -4,8 +4,7 @@ version = "0.6.0"
 
 import {
   "moonrockz/telescope@0.6.0",
-  "moonbitlang/async@0.22.7",
-  "moonbitlang/x@0.5.5",
+  "moonbitlang/async@0.22.11",
 }
 
 description = "Stock native CLI for the Telescope project site toolkit"

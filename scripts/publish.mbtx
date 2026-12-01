@@ -1,12 +1,11 @@
 ----
 import {
-  "moonbitlang/async@0.22.7",
-  "moonbitlang/async@0.22.7/fs",
-  "moonbitlang/async@0.22.7/process",
-  "moonbitlang/async@0.22.7/stdio",
+  "moonbitlang/async@0.22.11",
+  "moonbitlang/async@0.22.11/fs",
+  "moonbitlang/async@0.22.11/process",
+  "moonbitlang/async@0.22.11/stdio",
   "moonbitlang/core/env",
   "moonbitlang/core/json",
-  "moonbitlang/x@0.5.5/sys",
 }
 ----
 
@@ -18,7 +17,7 @@ async fn main {
     eprintln(
       "Publication requires the approved GitHub-hosted Actions release job",
     )
-    @sys.exit(1)
+    @env.exit(1)
     return
   }
   let gate = @process.run(
@@ -28,13 +27,13 @@ async fn main {
     stderr=@stdio.stderr,
   )
   guard gate == 0 else {
-    @sys.exit(1)
+    @env.exit(1)
     return
   }
   let token = @env.get_env_var("MOONCAKES_TOKEN").unwrap_or("")
   guard token != "" else {
     eprintln("Missing Actions Mooncakes credential")
-    @sys.exit(1)
+    @env.exit(1)
     return
   }
   let toolchain = @env.get_env_var("MOON_HOME").unwrap()
@@ -68,7 +67,7 @@ async fn main {
     output.text() + "\n" + error.text(),
   ) else {
     eprintln("Library publication failed; CLI release was not created")
-    @sys.exit(1)
+    @env.exit(1)
     return
   }
   if code != 0 {
