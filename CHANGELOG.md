@@ -1,14 +1,14 @@
 # Changelog
 
-## 0.7.0, candidate
+## 0.7.0, 2026-12-01
 
 - Require MoonBit 1.0.0-rc1 (`1.0.0-rc1+3c0520448`) or later; 0.10.20 and older are no longer supported.
 - Derived `from_json` implementations take `@json.DecodeContext` instead of `@json.JsonPath`.
 - Update `moonbitlang/async` to 0.22.11, `moonbit-community/toml` to 0.5.2, `moonbit-community/rabbita` to 0.17.2, `moonbit-community/cmark` to 0.4.17 and `moonrockz/expect` to 0.8.0; remove the unused `moonbitlang/x`.
 - Replace the deprecated `@sys.exit` with `@env.exit` in the CLI.
 
-Publication remains subject to owner approval of the exact source and version;
-see [candidate notes](docs/release/0.7.0.md).
+Owner-approved Actions publication and clean Linux/macOS public consumers passed.
+See [release evidence](docs/release/0.7.0.md).
 
 ## 0.6.0, 2026-11-07
 
