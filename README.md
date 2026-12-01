@@ -12,6 +12,10 @@ It requires MoonBit 0.10.20 or later and fixes the search and version-switcher
 islands on that toolchain.
 See [installation and verified public consumers](docs/release/0.6.0.md).
 
+The [0.7.0 candidate](docs/release/0.7.0.md) requires MoonBit 1.0.0-rc1 or later
+and updates the pinned package dependencies. It awaits exact owner approval and
+publication; 0.6.0 remains the latest published version.
+
 It also provides opt-in [TOML tutorials](docs/tutorials.md), consumer-owned local evaluation
 and the general [editor/Formatter](docs/editor.md). The rich editor ships MoonBit
 highlighting for `moonbit` and `mbt`. Existing themes, gallery previews and

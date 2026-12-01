@@ -1,5 +1,8 @@
 # Release procedure
 
+The [0.7.0 candidate](0.7.0.md) prepares the MoonBit 1.0.0-rc1 upgrade and the
+dependency updates. Its concrete source and version require owner approval before publication.
+
 Telescope [0.6.0](0.6.0.md) is published from owner-approved source
 `3bc7acf1a050188ecbe5ba06e3d024af4a54b18d` through
 [release PR 26](https://github.com/moonrockz/telescope/pull/26).
