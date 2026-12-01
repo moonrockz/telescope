@@ -1,9 +1,9 @@
 name = "moonrockz/telescope-cli"
 
-version = "0.6.0"
+version = "0.7.0"
 
 import {
-  "moonrockz/telescope@0.6.0",
+  "moonrockz/telescope@0.7.0",
   "moonbitlang/async@0.22.11",
 }
 

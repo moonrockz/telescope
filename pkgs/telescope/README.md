@@ -1,5 +1,9 @@
 # Telescope library
 
+The [0.7.0 candidate](../../docs/release/0.7.0.md) requires MoonBit 1.0.0-rc1 or
+later and updates the pinned package dependencies. It is not published; the
+actual released version remains 0.6.0 until approval.
+
 `moonrockz/telescope@0.6.0` is published with matching Linux/macOS CLI archives.
 It requires MoonBit 0.10.20 or later and fixes the search and version-switcher
 islands on that toolchain. It retains the Windows native-host paths, gallery
