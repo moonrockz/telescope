@@ -1,0 +1,50 @@
+{
+  "version": "0.7.0",
+  "library": "moonrockz/telescope@0.7.0",
+  "published": true,
+  "approved_source_commit": "1f93f7bf7babef66f8b949fef1fef5ee76d12df3",
+  "release_pr": "https://github.com/moonrockz/telescope/pull/29",
+  "implementation_pr": "https://github.com/moonrockz/telescope/pull/28",
+  "actions_run": "https://github.com/moonrockz/telescope/actions/runs/46546386630",
+  "actions_run_attempt": 2,
+  "actions_actor": "DamianReeves",
+  "release_url": "https://github.com/moonrockz/telescope/releases/tag/v0.7.0",
+  "published_at": "2026-12-01T00:45:14Z",
+  "validated_tree": "30fa78b85568477018817bcd1f35e383b927d6ba",
+  "candidate_ci": "https://github.com/moonrockz/telescope/actions/runs/46545458031",
+  "minimum_toolchain": "1.0.0-rc1+3c0520448",
+  "mooncakes_latest_version": "0.7.0",
+  "library_archive": {
+    "url": "https://download.mooncakes.io/user/moonrockz/telescope/0.7.0.zip",
+    "sha256": "b946cf4e75405b94e084cd9a05d86de3a8770fafbb1a278efc96fcf0c7a77e94",
+    "matches_qualified_linux_library": true
+  },
+  "windows_host_qualification": {
+    "name": "windows-host / Windows host paths and boundaries",
+    "url": "https://github.com/moonrockz/telescope/actions/runs/46546386630/job/142300738856",
+    "conclusion": "success"
+  },
+  "platforms": {
+    "linux-x64": {
+      "cli_archive": "https://github.com/moonrockz/telescope/releases/download/v0.7.0/telescope-0.7.0-linux-x64.tar.gz",
+      "cli_sha256": "1d084acb9aa039838b761ce5d2d6d22a028deb4a52b1fbfb395ede82387a4a68",
+      "matches_qualified_artifact": true,
+      "consumer_report": "consumer-0.7.0-linux-x64.json",
+      "tutorial_consumer_report": null,
+      "tutorial_consumer_log": "https://github.com/moonrockz/telescope/actions/runs/46546386630/job/142302662584",
+      "published_consumer": true,
+      "workspace_overrides": false,
+      "evidence_source": "Actions published consumer step (report printed in the job log)"
+    },
+    "macos-arm64": {
+      "cli_archive": "https://github.com/moonrockz/telescope/releases/download/v0.7.0/telescope-0.7.0-macos-arm64.tar.gz",
+      "cli_sha256": "3b287b60ce922ab02026b35189fb546ce3fc6abef9da0e1e6a92f37e58814e13",
+      "matches_qualified_artifact": true,
+      "consumer_report": "consumer-0.7.0-macos-arm64.json",
+      "tutorial_consumer_report": "tutorial-consumer-0.7.0-macos-arm64.json",
+      "published_consumer": true,
+      "workspace_overrides": false,
+      "evidence_source": "Local mise run test:consumer -- --published 0.7.0"
+    }
+  }
+}

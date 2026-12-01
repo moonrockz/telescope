@@ -1,7 +1,15 @@
 # Release procedure
 
-The [0.7.0 candidate](0.7.0.md) prepares the MoonBit 1.0.0-rc1 upgrade and the
-dependency updates. Its concrete source and version require owner approval before publication.
+Telescope [0.7.0](0.7.0.md) is published from owner-approved source
+`1f93f7bf7babef66f8b949fef1fef5ee76d12df3` through
+[release PR 29](https://github.com/moonrockz/telescope/pull/29).
+[Actions run 46546386630](https://github.com/moonrockz/telescope/actions/runs/46546386630)
+passed Windows host qualification, both distribution qualifiers, the exact
+owner/admin gate and actual Linux public consumer on attempt 2, after a macOS
+tool-setup failure in attempt 1 stopped before publication. Independent macOS
+public qualification also passed. [Publication metadata](publication-0.7.0.json)
+records the approved source, public downloads, verified hashes and reports.
+It requires MoonBit 1.0.0-rc1 or later.
 
 Telescope [0.6.0](0.6.0.md) is published from owner-approved source
 `3bc7acf1a050188ecbe5ba06e3d024af4a54b18d` through
