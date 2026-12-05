@@ -1,7 +1,14 @@
 # Release procedure
 
-The [0.7.1 candidate](0.7.1.md) restyles the docs sidebar. Its concrete source and
-version require owner approval before publication.
+Telescope [0.7.1](0.7.1.md) is published from owner-approved source
+`e87687fd820ab427efd34f65aae51828ef3fbf2b` through
+[release PR 32](https://github.com/moonrockz/telescope/pull/32).
+[Actions run 47550712888](https://github.com/moonrockz/telescope/actions/runs/47550712888)
+passed Windows host qualification, both distribution qualifiers, the exact
+owner/admin gate and actual Linux public consumer on attempt 1. The independent
+macOS public consumer has not run yet. [Publication metadata](publication-0.7.1.json)
+records the approved source, public downloads, verified hashes and reports.
+It restyles the docs sidebar and requires MoonBit 1.0.0-rc1 or later.
 
 Telescope [0.7.0](0.7.0.md) is published from owner-approved source
 `1f93f7bf7babef66f8b949fef1fef5ee76d12df3` through

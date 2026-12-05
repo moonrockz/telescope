@@ -21,8 +21,15 @@ Acceptance: a real 0.7.1 release, published through the owner-approved
 workflow, installs in a fresh consumer and renders the new sidebar.
 
 - [x] 2.1 Prepare a 0.7.1 patch release PR and qualify it; request owner approval for the exact source and version before publication.
-- [ ] 2.2 Publish through the owner-approved Actions workflow and record real package, archive and qualification evidence.
-- [ ] 2.3 Verify an actual published consumer and record its version, dependency source and evidence links before Moon-Lander adopts it.
+- [x] 2.2 Publish through the owner-approved Actions workflow and record real package, archive and qualification evidence.
+- [x] 2.3 Verify an actual published consumer and record its version, dependency source and evidence links before Moon-Lander adopts it.
+
+Evidence: [Telescope 0.7.1 release notes](../../../../docs/release/0.7.1.md) and
+[publication metadata](../../../../docs/release/publication-0.7.1.json). The Linux
+x64 public consumer passed in the publication job. The independent macOS arm64
+public consumer has not run yet; the macOS qualifier passed on the exact source
+before publication. The browser suite proved the sidebar on that source, and the
+public library and CLI archives carry the same sidebar assets.
 
 ## Workflow follow-up
 

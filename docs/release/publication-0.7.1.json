@@ -1,0 +1,62 @@
+{
+  "version": "0.7.1",
+  "library": "moonrockz/telescope@0.7.1",
+  "published": true,
+  "approved_source_commit": "e87687fd820ab427efd34f65aae51828ef3fbf2b",
+  "release_pr": "https://github.com/moonrockz/telescope/pull/32",
+  "implementation_pr": "https://github.com/moonrockz/telescope/pull/31",
+  "openspec_change": "../../openspec/changes/archive/2026-12-05-improve-docs-sidebar/",
+  "actions_run": "https://github.com/moonrockz/telescope/actions/runs/47550712888",
+  "actions_run_attempt": 1,
+  "actions_actor": "DamianReeves",
+  "release_url": "https://github.com/moonrockz/telescope/releases/tag/v0.7.1",
+  "published_at": "2026-12-05T18:01:26Z",
+  "validated_tree": "87edc1eed5621b010a90179d6fc6f16d3cdbf939",
+  "candidate_ci": "https://github.com/moonrockz/telescope/actions/runs/47550097028",
+  "minimum_toolchain": "1.0.0-rc1+3c0520448",
+  "mooncakes_latest_version": "0.7.1",
+  "library_archive": {
+    "url": "https://download.mooncakes.io/user/moonrockz/telescope/0.7.1.zip",
+    "sha256": "beea4dc17a696d7f61eeb6abf0d47aa447d2af218246cb96db00eb662f3312ab",
+    "mooncakes_checksum": "beea4dc17a696d7f61eeb6abf0d47aa447d2af218246cb96db00eb662f3312ab",
+    "matches_qualified_linux_library": false,
+    "qualified_linux_library_sha256": "e0c672eef9e6c6d36f733d383010a9995f2c376fe7ecc9ebe4dd0893fa29476a",
+    "entries_match_qualified_linux_library": true,
+    "comparison": "The publish job extracts the qualified Linux library and moon publish packs it again. The public ZIP has the same 184 entries, with the same bytes, dates and attributes, in a different order."
+  },
+  "windows_host_qualification": {
+    "name": "windows-host / Windows host paths and boundaries",
+    "url": "https://github.com/moonrockz/telescope/actions/runs/47550712888/job/145769525151",
+    "conclusion": "success"
+  },
+  "browser_qualification": {
+    "url": "https://github.com/moonrockz/telescope/actions/runs/47550712888/job/145769525374",
+    "artifact": "browser-evidence-linux-x64",
+    "passed": 126,
+    "failed": 0
+  },
+  "platforms": {
+    "linux-x64": {
+      "cli_archive": "https://github.com/moonrockz/telescope/releases/download/v0.7.1/telescope-0.7.1-linux-x64.tar.gz",
+      "cli_sha256": "ff493765f9b5ba6df9d3b53eb107ba0597c872d67324c49795a1be0b4c4e526f",
+      "matches_qualified_artifact": true,
+      "qualification": "https://github.com/moonrockz/telescope/actions/runs/47550712888/job/145769525374",
+      "consumer_report": "consumer-0.7.1-linux-x64.json",
+      "tutorial_consumer_report": null,
+      "tutorial_consumer_log": "https://github.com/moonrockz/telescope/actions/runs/47550712888/job/145770905100",
+      "published_consumer": true,
+      "workspace_overrides": false,
+      "evidence_source": "Actions published consumer step (report printed in the job log)"
+    },
+    "macos-arm64": {
+      "cli_archive": "https://github.com/moonrockz/telescope/releases/download/v0.7.1/telescope-0.7.1-macos-arm64.tar.gz",
+      "cli_sha256": "46bf075055c32b4ec8f7c4f7befc41637401d9e004debec1a900323a0fe941f2",
+      "matches_qualified_artifact": true,
+      "qualification": "https://github.com/moonrockz/telescope/actions/runs/47550712888/job/145769524852",
+      "consumer_report": null,
+      "tutorial_consumer_report": null,
+      "published_consumer": false,
+      "evidence_source": "Not run yet. The macOS qualifier passed with a prepared consumer on the exact source before publication."
+    }
+  }
+}
