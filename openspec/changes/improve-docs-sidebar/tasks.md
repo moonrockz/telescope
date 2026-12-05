@@ -20,7 +20,7 @@ Bead: none (the owner chose to track this change without beads)
 Acceptance: a real 0.7.1 release, published through the owner-approved
 workflow, installs in a fresh consumer and renders the new sidebar.
 
-- [ ] 2.1 Prepare a 0.7.1 patch release PR and qualify it; request owner approval for the exact source and version before publication.
+- [x] 2.1 Prepare a 0.7.1 patch release PR and qualify it; request owner approval for the exact source and version before publication.
 - [ ] 2.2 Publish through the owner-approved Actions workflow and record real package, archive and qualification evidence.
 - [ ] 2.3 Verify an actual published consumer and record its version, dependency source and evidence links before Moon-Lander adopts it.
 

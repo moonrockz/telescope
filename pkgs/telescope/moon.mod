@@ -1,6 +1,6 @@
 name = "moonrockz/telescope"
 
-version = "0.7.0"
+version = "0.7.1"
 
 import {
   "moonbitlang/async@0.22.11",

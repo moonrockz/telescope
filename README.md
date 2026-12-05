@@ -11,6 +11,10 @@ Version **0.7.0 is released** as `moonrockz/telescope@0.7.0`, with matching
 It requires MoonBit 1.0.0-rc1 or later and updates the pinned package dependencies.
 See [installation and verified public consumers](docs/release/0.7.0.md).
 
+The [0.7.1 candidate](docs/release/0.7.1.md) restyles the docs sidebar: depth guide
+lines, sticky placement and a bounded scroll box on narrow screens. It awaits exact
+owner approval and publication; 0.7.0 remains the latest published version.
+
 It also provides opt-in [TOML tutorials](docs/tutorials.md), consumer-owned local evaluation
 and the general [editor/Formatter](docs/editor.md). The rich editor ships MoonBit
 highlighting for `moonbit` and `mbt`. Existing themes, gallery previews and

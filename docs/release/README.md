@@ -1,5 +1,8 @@
 # Release procedure
 
+The [0.7.1 candidate](0.7.1.md) restyles the docs sidebar. Its concrete source and
+version require owner approval before publication.
+
 Telescope [0.7.0](0.7.0.md) is published from owner-approved source
 `1f93f7bf7babef66f8b949fef1fef5ee76d12df3` through
 [release PR 29](https://github.com/moonrockz/telescope/pull/29).
