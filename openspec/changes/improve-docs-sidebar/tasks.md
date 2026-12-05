@@ -11,7 +11,7 @@ routes and ordering are unchanged.
 - [x] 1.1 Replace the sidebar indent, label, row, current, hover and focus rules with depth-driven CSS; keep the heading rail rules and theme tokens; regenerate the embedded shell assets.
 - [x] 1.2 Make the sidebar sticky with its own scroll from 900px and a bounded scroll box below it; add the island that scrolls the current link into view inside the sidebar.
 - [x] 1.3 Add a nested fixture directory without READMEs and browser tests for depth styling, indents, current-link reveal, sticky position and no-JS narrow navigation.
-- [ ] 1.4 Pass format, setup, strict OpenSpec, `mise run check`, browser tests and the prepared fresh-consumer qualification in CI; check Moon-Lander's built site visually and record before and after notes in the pull request.
+- [x] 1.4 Pass format, setup, strict OpenSpec, `mise run check`, browser tests and the prepared fresh-consumer qualification in CI; check Moon-Lander's built site visually and record before and after notes in the pull request.
 
 ## 2. Publish the approved patch and verify adoption
 
