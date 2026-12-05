@@ -1,14 +1,15 @@
 # Changelog
 
-## 0.7.1, candidate
+## 0.7.1, 2026-12-05
 
 - Restyle the docs sidebar: each nesting level indents by one step with a guide line, sub-directory labels are headings inside their parent, rows have even padding, and long names wrap.
 - Show the current page with an accent background and mark; give hover and keyboard focus visible states, with forced-colors and reduced-motion support.
 - Make the sidebar sticky with its own scroll from 900px, and a bounded scroll box below that width, so the article starts near the top on a phone.
 - Scroll the current link into view inside the sidebar with a small island; without JavaScript the sidebar still works.
 
-Publication remains subject to owner approval of the exact source and version;
-see [candidate notes](docs/release/0.7.1.md).
+Owner-approved Actions publication and the clean Linux public consumer passed.
+The macOS public consumer has not run yet.
+See [release evidence](docs/release/0.7.1.md).
 
 ## 0.7.0, 2026-12-01
 

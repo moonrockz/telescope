@@ -1,14 +1,11 @@
 # Telescope library
 
-The [0.7.1 candidate](../../docs/release/0.7.1.md) restyles the docs sidebar. It is
-not published; the actual released version remains 0.7.0 until approval.
-
-`moonrockz/telescope@0.7.0` is published with matching Linux/macOS CLI archives.
-It requires MoonBit 1.0.0-rc1 or later and updates the pinned package
-dependencies. It retains the search and version-switcher island fixes, the
-Windows native-host paths, gallery Preview/Source tabs, exact original syntax,
-viewer state, local raster hooks and optional brand assets.
-See [verified public installs](../../docs/release/0.7.0.md).
+`moonrockz/telescope@0.7.1` is published with matching Linux/macOS CLI archives.
+It restyles the docs sidebar and requires MoonBit 1.0.0-rc1 or later. It
+retains the search and version-switcher island fixes, the Windows native-host
+paths, gallery Preview/Source tabs, exact original syntax, viewer state, local
+raster hooks and optional brand assets.
+See [verified public installs](../../docs/release/0.7.1.md).
 Direct `SiteConfig` literals must supply the three new asset fields described in
 [the 0.4.0 migration notes](../../docs/release/0.4.0.md).
 
@@ -16,7 +13,8 @@ The CLI is built from `apps/telescope` in this repository. New publications
 require owner approval and GitHub Actions. The release includes optional
 [tutorials](../../docs/tutorials.md) and the standalone
 [editor/Formatter](../../docs/editor.md), with shipped MoonBit highlighting.
-[Actual public installs](../../docs/release/0.7.0.md) pass on Linux x64 and macOS arm64.
+An [actual public install](../../docs/release/0.7.1.md) of 0.7.1 passes on Linux x64;
+its macOS arm64 public consumer has not run yet. 0.7.0 passed on both platforms.
 
 | Package | Responsibility | Targets |
 | --- | --- | --- |
