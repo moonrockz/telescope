@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>improve-docs-sidebar</title>
+<meta name="color-scheme" content="light dark">
+<style>
+:root { color-scheme: light dark; --bg: #fafafa; --fg: #18212f; --muted: #526071;
+  --line: #cbd5e1; --panel: #eef2f6; --link: #075caa; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #111827; --fg: #e5e7eb; --muted: #b0bdce;
+    --line: #475569; --panel: #1e293b; --link: #8cc8ff; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg);
+  font: 1rem/1.6 system-ui, sans-serif; }
+main { max-width: 70rem; margin: auto; padding: clamp(1rem, 4vw, 3rem); }
+h1, h2, h3 { line-height: 1.25; overflow-wrap: anywhere; }
+h2 { margin-top: 2rem; border-bottom: 1px solid var(--line); padding-bottom: .4rem; }
+a { color: var(--link); }
+a:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
+.meta { color: var(--muted); }
+.toc, pre, details { background: var(--panel); border: 1px solid var(--line);
+  border-radius: .4rem; padding: 1rem; }
+code { font-family: ui-monospace, monospace; overflow-wrap: anywhere; }
+pre { overflow-x: auto; } pre code { overflow-wrap: normal; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid var(--line); padding: .6rem; text-align: left;
+  overflow-wrap: anywhere; }
+svg { max-width: 100%; height: auto; }
+@media print { main { max-width: none; padding: 0; } pre, tr { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<main>
+<h1>improve-docs-sidebar</h1>
+<p class="meta">OpenSpec change | 2026-12-05 | owner approved the upstream fix; publication remains gated</p>
+
+<nav class="toc" aria-label="Contents">
+<ul>
+<li><a href="#context">Context</a></li>
+<li><a href="#goals">Goals and non-goals</a></li>
+<li><a href="#decisions">Decisions</a></li>
+<li><a href="#risks">Risks and trade-offs</a></li>
+<li><a href="#migration">Migration plan</a></li>
+</ul>
+</nav>
+
+<h2 id="context">Context</h2>
+<p>See <a href="proposal.md">the proposal</a> for the problems. The sidebar is a flat
+<code>ul</code> in <code>aside.docs-sidebar &gt; nav[aria-label=Documentation]</code>.
+<code>build_nav</code> and <code>build_grouped_nav</code> give each row a depth, and the
+view writes it as the class <code>depth-N</code>. A directory without a README is a
+<code>span.nav-label</code> row; a group label is the same element at depth 0. The
+heading rail is already sticky at wide widths. The site header is not sticky.</p>
+
+<h2 id="goals">Goals and non-goals</h2>
+<p><strong>Goals:</strong> readable hierarchy at any depth, a clear current page, a nav
+that stays reachable on long pages, and the same markup with and without JavaScript.</p>
+<p><strong>Non-goals:</strong> collapsible sections, new configuration, changed routes or
+ordering, a sticky header, and new theme tokens.</p>
+
+<h2 id="decisions">Decisions</h2>
+<h3 id="nav-1">NAV-1. Keep the flat markup and derive nesting in CSS</h3>
+<p>Each <code>depth-N</code> class sets a <code>--depth</code> custom property. The row
+indents by <code>--depth</code> times a 1rem step. One repeating linear gradient, sized
+to <code>--depth</code> steps, draws a 1px guide under the text start of every ancestor
+level, so one rule serves all depths. Classes cover depths 1 to 7; deeper rows keep the
+depth-8 indent. Rows have no vertical margin, so the guides join. A nested link marks its
+own guide segment: muted on hover, accent when current.</p>
+<p>Alternatives: nested <code>ul</code> elements with borders would change the renderer,
+its tests and consumer selectors. An inline <code>style="--depth: N"</code> would remove
+the depth cap but adds inline styles to every row.</p>
+
+<h3 id="nav-2">NAV-2. Tell a nested directory from a group by depth</h3>
+<p><code>li.depth-0 &gt; .nav-label</code> keeps the uppercase group style. A label in a
+deeper row is a semibold, normal-case heading with the same padding as a link. CSS can
+make this distinction from the existing depth class, so no new class is needed.</p>
+
+<h3 id="nav-3">NAV-3. Rows, current page and focus</h3>
+<p>Links are block rows with 0.25rem by 0.5rem padding and a 6px radius, so wrapped text
+hangs under its own start. Long names break anywhere instead of overflowing. Hover uses a
+7% foreground tint. The current page uses <code>--accent-soft</code>, <code>--accent</code>
+and weight 600. Focus is a 2px accent outline inset into the row, so the scroll box does
+not clip it. Forced-colors mode outlines the current row with <code>Highlight</code>.
+Color transitions run only without a reduced-motion preference. The sidebar shifts left
+by the row padding at wide widths, so row text lines up with the header brand.</p>
+
+<h3 id="nav-4">NAV-4. Sticky with its own scroll on wide screens; a short box on narrow screens</h3>
+<p>From 900px the sidebar is <code>position: sticky</code> at 16px, like the heading rail,
+with <code>max-height: calc(100vh - 32px)</code>, <code>overflow-y: auto</code>,
+<code>overscroll-behavior: contain</code> and a thin stable scrollbar. The header is not
+sticky, so no header height is subtracted. Below 900px the sidebar is a bordered box of
+at most <code>min(22rem, 50vh)</code> that scrolls by itself, so the page content starts
+near the top. A collapsed <code>details</code> element was rejected: without JavaScript it
+cannot be open on wide screens and closed on narrow ones.</p>
+
+<h3 id="nav-5">NAV-5. Reveal the current link with a small island</h3>
+<p>The scroll box starts at its top, so a deep page could start with its link hidden. The
+islands set the sidebar's own <code>scrollTop</code> to center the current link when it is
+outside the box. They do not call <code>scrollIntoView</code>, which would also scroll the
+page. The function adds about 90 bytes to the gzip bundle. Without JavaScript the sidebar
+is still usable from its top.</p>
+
+<h2 id="risks">Risks and trade-offs</h2>
+<table>
+<thead><tr><th>Risk</th><th>Mitigation</th></tr></thead>
+<tbody>
+<tr><td>Consumer CSS that targets the old 12px and 24px indents or <code>.docs-sidebar li</code> margins</td><td>The markup and class names are unchanged; the release notes name the new rules.</td></tr>
+<tr><td>A wider column narrows the article between 900px and 1200px</td><td>The change is 2rem, and the article keeps at least about 36rem at 900px.</td></tr>
+<tr><td>Rows deeper than depth 8 share one indent</td><td>The catch-all rule keeps them readable; real trees stay far shallower.</td></tr>
+<tr><td>At the end of a page the sticky sidebar moves up with its container</td><td>This is the same behavior as the heading rail and keeps the footer readable.</td></tr>
+<tr><td>Guide lines are decorative and low contrast</td><td>Indent and the current marker carry the structure; text and focus colors keep their contrast.</td></tr>
+</tbody>
+</table>
+
+<h2 id="migration">Migration plan</h2>
+<p>Merge the change, prepare a 0.7.1 patch release PR and request owner approval for the
+exact commit and version. Publication runs only through the release workflow. Moon-Lander
+then pins the published 0.7.1 and rebuilds its site. Roll back by keeping the 0.7.0 pin.</p>
+
+</main>
+</body>
+</html>
