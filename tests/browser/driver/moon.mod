@@ -1,11 +1,11 @@
 name = "qualification/browser-driver"
 
-version = "0.7.0"
+version = "0.7.1"
 
 license = "Apache-2.0"
 
 import {
-  "moonrockz/telescope@0.7.0",
+  "moonrockz/telescope@0.7.1",
   "qualification/tutorial-engine@1.0.0",
   "moonbitlang/async@0.22.11",
 }

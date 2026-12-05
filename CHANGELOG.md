@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.7.1, candidate
+
+- Restyle the docs sidebar: each nesting level indents by one step with a guide line, sub-directory labels are headings inside their parent, rows have even padding, and long names wrap.
+- Show the current page with an accent background and mark; give hover and keyboard focus visible states, with forced-colors and reduced-motion support.
+- Make the sidebar sticky with its own scroll from 900px, and a bounded scroll box below that width, so the article starts near the top on a phone.
+- Scroll the current link into view inside the sidebar with a small island; without JavaScript the sidebar still works.
+
+Publication remains subject to owner approval of the exact source and version;
+see [candidate notes](docs/release/0.7.1.md).
+
 ## 0.7.0, 2026-12-01
 
 - Require MoonBit 1.0.0-rc1 (`1.0.0-rc1+3c0520448`) or later; 0.10.20 and older are no longer supported.

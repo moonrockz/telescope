@@ -1,5 +1,8 @@
 # Telescope library
 
+The [0.7.1 candidate](../../docs/release/0.7.1.md) restyles the docs sidebar. It is
+not published; the actual released version remains 0.7.0 until approval.
+
 `moonrockz/telescope@0.7.0` is published with matching Linux/macOS CLI archives.
 It requires MoonBit 1.0.0-rc1 or later and updates the pinned package
 dependencies. It retains the search and version-switcher island fixes, the
