@@ -38,7 +38,7 @@ None.
 ## Tracking
 
 The owner approved fixing this upstream in Telescope, opening a pull request
-and a later 0.7.1 patch release. Create local Telescope beads before merge.
+and a later 0.7.1 patch release. The owner chose to track this change without beads.
 Publication needs separate owner approval for the exact release commit and
 version.
 

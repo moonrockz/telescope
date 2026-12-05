@@ -2,7 +2,7 @@
 
 ## 1. Restyle the docs sidebar and prove it in a browser and a fresh consumer
 
-Bead: pending (create in the Telescope tracker before merge)
+Bead: none (the owner chose to track this change without beads)
 
 Acceptance: the sidebar meets the site-presentation delta in light and dark
 themes at 1280 and 390 CSS pixels, with and without JavaScript; nav markup,
@@ -15,7 +15,7 @@ routes and ordering are unchanged.
 
 ## 2. Publish the approved patch and verify adoption
 
-Bead: pending (create in the Telescope tracker before merge)
+Bead: none (the owner chose to track this change without beads)
 
 Acceptance: a real 0.7.1 release, published through the owner-approved
 workflow, installs in a fresh consumer and renders the new sidebar.
