@@ -50,4 +50,5 @@ fn main {
   if element_exists("site-toc") {
     track_toc("site-toc")
   }
+  reveal_current_nav()
 }

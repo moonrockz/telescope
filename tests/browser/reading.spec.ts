@@ -135,6 +135,8 @@ test('JavaScript-disabled narrow reading keeps navigation, skip link, ToC and co
     await page.goto(site.plain + site.base + 'docs/guide/');
     await expect(page.getByRole('heading', { name: 'Observatory guide', exact: true })).toBeVisible();
     await expect(page.getByRole('navigation', { name: 'Main', exact: true })).toBeVisible();
+    await expect(page.getByRole('navigation', { name: 'Documentation', exact: true })
+      .getByRole('link', { name: 'Observatory guide', exact: true })).toBeVisible();
     await expect(page.locator('pre code').first()).toHaveText("printf 'observatory\\n'\n");
     await expect(page.getByRole('button', { name: 'Copy code' })).toHaveCount(0);
     await expect(page.getByRole('searchbox')).toHaveCount(0);
@@ -150,6 +152,36 @@ test('JavaScript-disabled narrow reading keeps navigation, skip link, ToC and co
     await expect(page).toHaveURL(/#first-observation$/);
     await page.screenshot({ path: new URL(`../../_build/browser/no-js-${site.base === '/' ? 'root' : 'nested'}.png`, import.meta.url).pathname, fullPage: true });
   } finally { await context.close(); }
+});
+
+test('docs sidebar shows nesting, reveals the current page and stays in view', async ({ page, site }) => {
+  await page.setViewportSize({ width: 1280, height: 160 });
+  await page.goto(site.plain + site.base + 'docs/instruments/optics/eyepieces/');
+  const sidebar = page.locator('.docs-sidebar');
+  const group = sidebar.locator('li.depth-0 > .nav-label', { hasText: 'Instruments' });
+  const folder = sidebar.locator('li.depth-1 > .nav-label', { hasText: 'Optics' });
+  const current = sidebar.locator('a[aria-current="page"]');
+  await expect(group).toHaveCSS('text-transform', 'uppercase');
+  await expect(folder).toHaveCSS('text-transform', 'none');
+  await expect(current).toHaveText('Eyepiece catalogue');
+  await expect(current.locator('..')).toHaveClass('depth-2');
+  // Each level indents the text further than its parent level.
+  const left = async (row: typeof current) => (await row.boundingBox())!.x;
+  const mounts = sidebar.getByRole('link', { name: 'Telescope mounts', exact: true });
+  expect(await left(mounts) - await left(group)).toBeGreaterThanOrEqual(12);
+  expect(await left(current) - await left(mounts)).toBeGreaterThanOrEqual(12);
+  // The sidebar scrolls by itself, and the islands bring the current link into view
+  // inside it without scrolling the page.
+  await expect.poll(() => current.evaluate(link => {
+    const nav = link.closest('.docs-sidebar')!;
+    const box = nav.getBoundingClientRect(), row = link.getBoundingClientRect();
+    return nav.scrollHeight > nav.clientHeight && nav.scrollTop > 0 && scrollY === 0 &&
+      row.top >= box.top && row.bottom <= box.bottom;
+  })).toBe(true);
+  await page.goto(site.plain + site.base + 'docs/guide/');
+  await page.evaluate(() => scrollTo(0, 300));
+  await expect.poll(async () => (await sidebar.boundingBox())!.y).toBeGreaterThanOrEqual(0);
+  await expect(sidebar.getByRole('link', { name: 'Observatory guide', exact: true })).toBeInViewport();
 });
 
 test('ToC links move to real headings and scrolling updates the current location', async ({ page, site }) => {

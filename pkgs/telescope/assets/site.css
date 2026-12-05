@@ -519,13 +519,13 @@ select:focus-visible,
 
 @media (min-width: 900px) {
   .docs-layout {
-    grid-template-columns: 14rem minmax(0, 1fr);
+    grid-template-columns: 16rem minmax(0, 1fr);
   }
 }
 
 @media (min-width: 1200px) {
   .docs-layout {
-    grid-template-columns: 14rem minmax(0, 1fr) 12rem;
+    grid-template-columns: 16rem minmax(0, 1fr) 12rem;
   }
 }
 
@@ -536,28 +536,19 @@ select:focus-visible,
   padding: 0;
 }
 
-.docs-sidebar li,
 .docs-toc li {
   margin: 2px 0;
 }
 
-.docs-sidebar .depth-1,
 .docs-toc .depth-1 {
   padding-left: 12px;
 }
 
-.docs-sidebar .depth-2 {
-  padding-left: 24px;
-}
-
-.docs-sidebar a,
 .docs-toc a {
   color: var(--muted);
   text-decoration: none;
 }
 
-.docs-sidebar a.current,
-.docs-sidebar a:hover,
 .docs-toc a:hover {
   color: var(--page-fg);
 }
@@ -567,8 +558,164 @@ select:focus-visible,
   font-weight: 600;
 }
 
+/*
+ * The docs sidebar is a flat list; each row carries its depth as a class. Each level
+ * indents by --nav-step and draws a guide line under the text start of its parent, so
+ * nesting reads at any depth. Rows have no vertical margin, which keeps guides joined.
+ */
+.docs-sidebar {
+  --nav-step: 1rem;
+  --nav-pad: 0.5rem;
+  --nav-guide: var(--line);
+  --nav-hover: color-mix(in srgb, var(--page-fg) 7%, transparent);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+
+.docs-sidebar li {
+  --depth: 0;
+  padding-left: calc(var(--depth) * var(--nav-step));
+  background-image: repeating-linear-gradient(
+    to right,
+    transparent 0 var(--nav-pad),
+    var(--nav-guide) var(--nav-pad) calc(var(--nav-pad) + 1px),
+    transparent calc(var(--nav-pad) + 1px) var(--nav-step)
+  );
+  background-repeat: no-repeat;
+  background-size: calc(var(--depth) * var(--nav-step)) 100%;
+}
+
+.docs-sidebar .depth-1 { --depth: 1; }
+.docs-sidebar .depth-2 { --depth: 2; }
+.docs-sidebar .depth-3 { --depth: 3; }
+.docs-sidebar .depth-4 { --depth: 4; }
+.docs-sidebar .depth-5 { --depth: 5; }
+.docs-sidebar .depth-6 { --depth: 6; }
+.docs-sidebar .depth-7 { --depth: 7; }
+
+/* Deeper rows keep the deepest supported indent. */
+.docs-sidebar li[class^="depth-"]:not(.depth-0, .depth-1, .depth-2, .depth-3, .depth-4, .depth-5, .depth-6, .depth-7) {
+  --depth: 8;
+}
+
+.docs-sidebar a {
+  position: relative;
+  display: block;
+  padding: 0.25rem var(--nav-pad);
+  border-radius: 6px;
+  color: var(--muted);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.docs-sidebar a:hover {
+  background: var(--nav-hover);
+  color: var(--page-fg);
+}
+
 .docs-sidebar a.current {
+  background: var(--accent-soft);
+  color: var(--accent);
   font-weight: 600;
+}
+
+/* A nested link marks its own guide line: muted on hover, accent when current. */
+.docs-sidebar li:not(.depth-0) > a::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--nav-pad) - var(--nav-step) - 0.5px);
+  width: 2px;
+  border-radius: 1px;
+}
+
+.docs-sidebar li:not(.depth-0) > a:hover::before {
+  background: var(--muted);
+}
+
+.docs-sidebar li:not(.depth-0) > a.current::before {
+  background: var(--accent);
+}
+
+.docs-sidebar a:focus-visible {
+  outline-width: 2px;
+  outline-offset: -2px;
+}
+
+.docs-sidebar .badge {
+  margin-left: 0.25rem;
+  white-space: nowrap;
+}
+
+/* A group label, or a top-level directory without a README. */
+.docs-sidebar .nav-label {
+  margin: 1.25rem 0 0.25rem;
+  padding: 0 var(--nav-pad);
+  overflow-wrap: anywhere;
+}
+
+.docs-sidebar li:first-child > .nav-label {
+  margin-top: 0;
+}
+
+/* A nested directory without a README: a plain heading inside its parent, not a group. */
+.docs-sidebar li:not(.depth-0) > .nav-label {
+  margin: 0;
+  padding: 0.25rem var(--nav-pad);
+  color: var(--page-fg);
+  font-size: inherit;
+  font-weight: 600;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+/* A narrow screen keeps the sidebar to a short box, so the page content stays near the top. */
+@media (max-width: 899px) {
+  .docs-sidebar {
+    max-height: min(22rem, 50vh);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 8px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+  }
+}
+
+/* A wide screen keeps the sidebar in view with its own scroll, like the heading rail. */
+@media (min-width: 900px) {
+  .docs-sidebar {
+    position: sticky;
+    top: 16px;
+    align-self: start;
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+    /* Row text lines up with the column edge; row backgrounds use the gap. */
+    margin-left: calc(-1 * var(--nav-pad));
+    padding: 4px 4px 4px 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .docs-sidebar a {
+    transition: background-color 0.15s, color 0.15s;
+  }
+}
+
+@media (forced-colors: active) {
+  .docs-sidebar a.current {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+
+  .docs-sidebar li:not(.depth-0) > a.current::before {
+    background: Highlight;
+  }
 }
 
 .nav-label {
